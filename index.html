@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlazeOS</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gFB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3a21a"/><stop offset="1" stop-color="#c47f06"/></linearGradient>
+<linearGradient id="gFF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdf7a"/><stop offset="1" stop-color="#f6b92c"/></linearGradient>
+<linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3db2ff"/><stop offset="1" stop-color="#0a5fd0"/></linearGradient>
+<linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a414c"/><stop offset="1" stop-color="#171a20"/></linearGradient>
+<linearGradient id="gGray" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8b3bf"/><stop offset="1" stop-color="#5d6a78"/></linearGradient>
+<linearGradient id="gNote" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff39a"/><stop offset="1" stop-color="#f7d94a"/></linearGradient>
+<linearGradient id="gPurple" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b57cff"/><stop offset="1" stop-color="#5b2fc4"/></linearGradient>
+<linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fe08a"/><stop offset="1" stop-color="#14934a"/></linearGradient>
+<linearGradient id="gPage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6ee"/></linearGradient>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ec6ff"/><stop offset="1" stop-color="#d6f0ff"/></linearGradient>
+<linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b5e"/><stop offset="1" stop-color="#d12c20"/></linearGradient>
+</defs></svg>
+<div id="bios" class="bios-screen">
+  <pre class="bios-logo">██████╗ ██╗      █████╗ ███████╗███████╗
+██╔══██╗██║     ██╔══██╗╚══███╔╝██╔════╝
+██████╔╝██║     ███████║  ███╔╝ █████╗
+██╔══██╗██║     ██╔══██║ ███╔╝  ██╔══╝
+██████╔╝███████╗██║  ██║███████╗███████╗
+╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝</pre>
+  <div class="bios-sub">BlazeBIOS v2.10 · Original firmware interface</div>
+  <div class="bios-post">
+    <div><span>CPU</span><b id="biosCpu">Detecting…</b></div>
+    <div><span>Memory</span><b id="biosMem">Detecting…</b></div>
+    <div><span>Host machine</span><b id="biosHost">Detecting…</b></div>
+    <div><span>Architecture</span><b id="biosArch">Detecting…</b></div>
+    <div><span>Platform</span><b id="biosPlatform">Detecting…</b></div>
+    <div><span>Boot device</span><b>Blaze Virtual SSD · SATA 0</b></div>
+    <div><span>Secure boot</span><b>Browser sandbox</b></div>
+  </div>
+  <div class="bios-progress"><span id="biosBar"></span></div>
+  <div class="bios-foot"><span id="biosStatus">POST — checking local hardware information…</span><span>Press Enter to skip</span></div>
+</div>
+<div id="boot" class="boot-screen hidden"><div class="boot-logo"><span class="win-logo big"><i></i><i></i><i></i><i></i></span></div><div class="boot-brand">BlazeOS</div><div class="boot-spinner"></div><div class="boot-caption">Starting your desktop…</div></div>
+
+<div id="os" class="os hidden">
+  <div id="desktop" class="desktop" tabindex="0" aria-label="Desktop">
+    <div class="wallpaper" id="wallpaper"></div>
+    <div id="widgets" class="widgets">
+      <div class="widget"><div class="w-label">Clock</div><div id="widgetTime" class="w-time">--:--</div><div id="widgetDate" class="w-sub">--</div></div>
+      <div class="widget"><div class="w-label">Storage</div><div class="storage-bar"><span id="storageFill"></span></div><div id="storageText" class="w-sub">Checking…</div></div>
+    </div>
+    <div id="desktopIcons" class="desktop-icons" role="list"></div>
+    <div id="selectionBox" class="selection-box hidden"></div>
+  </div>
+
+  <div id="windows" class="windows-layer"></div>
+  <div id="snapPreview" class="snap-preview hidden"></div>
+
+  <div id="taskbar" class="taskbar">
+    <div class="taskbar-left">
+      <button id="startBtn" class="taskbar-btn start-btn" aria-label="Start"><span class="win-logo"><i></i><i></i><i></i><i></i></span></button>
+      <button id="searchBtn" class="search-box" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><span>Type here to search</span></button>
+      <button id="cortanaBtn" class="taskbar-btn icon-only" aria-label="Search assistant" title="Search"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="none" stroke="#fff" stroke-width="2"/></svg></button>
+      <button id="taskViewBtn" class="taskbar-btn icon-only" aria-label="Task view" title="Task view"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/><path d="M3 8v10h3M21 8v10h-3"/></svg></button>
+      <div id="pinnedApps" class="pinned-apps"></div>
+    </div>
+    <div class="taskbar-right">
+      <button id="trayChevron" class="tray-btn" aria-label="Show hidden icons" title="Show hidden icons"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6" fill="none"/></svg></button>
+      <button id="quickBtn" class="tray-btn" aria-label="Network and volume">
+        <svg viewBox="0 0 24 24" id="netIcon"><path d="M2 9a14 14 0 0 1 20 0M5 12.5a9.5 9.5 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M3 9.5h4l5-4v13l-5-4H3z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+        <span id="batteryIcon" class="battery hidden"></span>
+      </button>
+      <span class="lang" id="langInd" title="Keyboard layout (from browser language)">ENG</span>
+      <button id="clockBtn" class="clock-btn" aria-label="Date and time"><div id="taskbarTime">--:--</div><div id="taskbarDate">--/--/----</div></button>
+      <button id="notifBtn" class="tray-btn" aria-label="Action center"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H10l-5 4v-4H3z"/></svg><span id="notifDot" class="notif-dot hidden"></span></button>
+      <button id="showDesktopBtn" class="show-desktop" aria-label="Show desktop" title="Show desktop"></button>
+    </div>
+  </div>
+
+  <div id="startMenu" class="start-menu hidden" role="dialog" aria-label="Start menu">
+    <div class="start-rail">
+      <button class="rail-btn" id="startProfile" title="Account settings"><div class="avatar" id="startAvatar">A</div></button>
+      <span id="startName" class="hidden">Ade</span>
+      <div class="side-spacer"></div>
+      <button class="rail-btn" data-open="files" title="File Explorer"><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></svg></button>
+      <button class="rail-btn" data-open="photos" title="Pictures"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="m4 18 5-6 4 4 3-3 4 5"/></svg></button>
+      <button class="rail-btn" data-open="settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg></button>
+      <button class="rail-btn" id="powerBtn" title="Power"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.5 6.5a8 8 0 1 0 11 0"/></svg></button>
+      <button class="rail-btn hidden" id="lockBtn"></button>
+    </div>
+    <div class="start-list" id="startList"><div id="startRecent"></div><div id="startAllList"></div></div>
+    <div class="start-tiles"><div class="tiles-head">Life at a glance</div><div id="startPinned" class="tiles-grid"></div></div>
+    <input id="startSearch" class="hidden" aria-hidden="true" tabindex="-1">
+    <button id="allAppsBtn" class="hidden"></button><button id="closeAllApps" class="hidden"></button>
+    <div id="allApps" class="hidden"><div id="allAppsGrid"></div></div>
+    <div id="powerMenu" class="power-menu hidden">
+      <button data-power="lock">Lock</button>
+      <button data-power="restart">Restart BlazeOS</button>
+      <button data-power="shutdown">Shut down BlazeOS</button>
+      <div class="power-note">Affects BlazeOS only, not your computer.</div>
+    </div>
+  </div>
+
+  <div id="quickPanel" class="flyout quick-panel hidden">
+    <div class="vol-head"><b>Volume &amp; network</b></div>
+    <label class="slider-row"><button class="icon-btn" id="muteBtn" title="Mute BlazeOS media">🔊</button><input id="volumeRange" type="range" min="0" max="100" value="65" aria-label="BlazeOS volume"></label>
+    <div class="net-row" id="netStatus">Checking network…</div>
+    <div class="quick-foot"><span>BlazeOS media volume only — not hardware</span></div>
+  </div>
+
+  <div id="clockPanel" class="flyout clock-panel hidden"></div>
+
+  <div id="notifPanel" class="flyout action-center hidden">
+    <div class="ac-head"><b>Notifications</b><button class="text-btn" id="clearNotifs">Clear all</button></div>
+    <div id="notifList" class="notif-list"></div>
+    <div class="ac-foot">
+      <div class="quick-grid">
+        <button class="quick-tile" data-toggle="net"><span>⌁</span><small>Network</small></button>
+        <button class="quick-tile" data-toggle="theme"><span>◐</span><small>Dark mode</small></button>
+        <button class="quick-tile" data-toggle="focus"><span>☾</span><small>Focus assist</small></button>
+        <button class="quick-tile" data-open="settings"><span>⚙</span><small>All settings</small></button>
+      </div>
+      <label class="slider-row">☀ <input id="brightnessRange" type="range" min="40" max="100" value="100" aria-label="Brightness (visual preference)"></label>
+      <div class="quick-foot"><span>Brightness is a BlazeOS visual preference</span></div>
+    </div>
+  </div>
+
+  <div id="searchOverlay" class="search-overlay hidden" role="dialog">
+    <div class="search-card">
+      <div class="search-input-row"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="universalSearch" placeholder="Type here to search" autocomplete="off"><kbd>Esc</kbd></div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <div id="taskView" class="task-view hidden"><div class="tv-head"><b>Task view</b><button class="icon-btn" id="closeTaskView">✕</button></div><div id="taskViewGrid" class="task-grid"></div></div>
+  <div id="altTab" class="alt-tab hidden"><div class="alt-tab-card"><div class="alt-head">Switch windows</div><div id="altTabList" class="alt-list"></div></div></div>
+  <div id="contextMenu" class="context-menu hidden" role="menu"></div>
+  <div id="dialogHost" class="dialog-host hidden"></div>
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <div id="lockScreen" class="lock-screen hidden">
+    <div class="lock-bg"></div>
+    <div class="lock-content"><div id="lockTime" class="lock-time">--:--</div><div id="lockDate" class="lock-date">--</div><div class="lock-user"><div class="avatar large" id="lockAvatar">A</div><div id="lockName">Ade</div><button id="unlockBtn" class="primary-btn">Sign in</button><small>Local profile lock — not server authentication</small></div></div>
+  </div>
+  <div id="shutdownScreen" class="shutdown-screen hidden"><div><p id="shutdownText">Shutting down…</p><button id="restartOS" class="primary-btn hidden">Restart BlazeOS</button></div></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

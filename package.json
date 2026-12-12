@@ -1,0 +1,14 @@
+{
+  "name": "blazeos",
+  "version": "3.0.0",
+  "description": "BlazeOS \u2014 a browser-based desktop environment with a local Node service",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT",
+  "private": true
+}
